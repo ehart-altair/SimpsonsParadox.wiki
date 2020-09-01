@@ -14,17 +14,17 @@ This function will also do pre-processing steps prior to checking the dataset:
 Only pairs with pre-defined minimum correlation (between the IV and CV, and between the CV and DV) will be checked by model building. If the DV is binary, only correlation between IV and CV is checked. 
 
 ## Usage: Jupyter 
-1.	Unzip simpsons_paradox.zip
-2.	Open Anaconda Prompt and run the following commands:
-* `cd simpsons_paradox`
+1.	Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repo.
+2.	Open Anaconda Prompt, navigate to the directory of this project, and run the following commands:
 * `conda env create -f environment.yml`
 * `conda activate simpsons-paradox`
 * `jupyter lab` or `jupyter notebook`
 
 ## Usage: Scripts 
-1.	Unzip simpsons_paradox.zip
-2.	Open Anaconda Prompt and run the following commands:
-* `cd simpsons_paradox`
+You can also call this function from the command line.
+
+1.	Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repo.
+2.	Open Anaconda Prompt, navigate to the directory of this project, and run the following commands:
 * `conda env create -f environment.yml`
 * `conda activate simpsons-paradox`
 3. Examples for running from the command line with sample datasets:
