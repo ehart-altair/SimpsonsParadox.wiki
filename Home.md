@@ -1,21 +1,33 @@
 # Welcome to the SimpsonsParadox wiki!
 
-### Function Arguments
+## Description
 
-| Argument              | Type        |          | Description                                                                                                                                                                                                                                                                                                      |
-|-----------------------|-------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| \-infile              | String      | Required | Path to the CSV file\.                                                                                                                                                                                                                                                                                           |
-| \-dependent\_variable | String      | Required | Name of the dependent variable\.                                                                                                                                                                                                                                                                                 |
-| \-model               | String      | Optional | Type of regression model to use\.                                                                                                                                                                                                                                                                                |
-|                       |             |          | Options are: ‘linear’, ‘logistic’                                                                                                                                                                                                                                                                                |
-| \-ignore\_columns     | String\(s\) | Optional | List of columns that user wants to exclude from the analysis\. To pass a list from the command line, pass multiple strings and add a space between each string\.                                                                                                                                                 |
-| \-bin\_columns        | String\(s\) | Optional | List of columns that user wants to bin prior to the analysis \(i\.e\. columns with more than 10 categories\)\. If user doesn’t pass any, the function will bin columns with many categories by default\.                                                                                                         |
-| \-standardize         | Boolean     | Optional | Include this argument in the command to standardize variables with more than 10 unique values\.                                                                                                                                                                                                                  |
-| \-bin\_method         | String      | Optional | By default, the binning method is ‘quantile’, but user can also choose ‘kmeans’ or ‘uniform’\.                                                                                                                                                                                                                   |
-| \-max\_pvalue         | Float       | Optional | Pairs with IVs that have large p\-values in the simple regression model are filtered out\. The default is 0\.05\.                                                                                                                                                                                                |
-| \-min\_coeff          | Float       | Optional | Pairs with IVs that have small coefficients in the simple model are excluded\. This is done by filtering out coefficients close to zero using this specified value\. If the DV is binary, this can also be done by evaluating the confidence intervals of the odds\. The default for this argument is 0\.00001\. |
-| \-min\_corr           | Float       | Optional | \*For numeric variables, any pairs with correlations between the independent variable and conditioning variable, or between the conditioning variable and dependent variable, that are below this minimum are filtered out\. The default is 0\.01\.                                                              |
-| \-output\_plots       | Boolean     | Optional | Include this argument in the command to output plots and model summary statistics tables \(i\.e\. in a notebook environment\)                                                                                                                                                                                    |
-| \-target\_category    | Int         | Optional | If the dataset DV is discrete and non\-binary, the user can include the target category in order to bin all other categories of the DV into the non\-target category \(one\-versus\-all regression\)\.                                                                                                           |
-| \-weighting           | Boolean     | Optional | Include this argument in the command to exclude weak cases of Simpson’s Paradox, i\.e\. cases where the sign of the weighted average of the coefficients is the same as the sign of the simple model coefficient value\.                                                                                         |
+This function will automatically detect Simpson’s pairs (i.e. pairs of independent and conditioning variables) in a dataset with a pre-defined DV using regression models. If the user hasn’t specified which model type to use, the function will use logistic regression if the DV is binary and one-versus-all logistic regression if the DV is but not binary. Otherwise, the function will use linear regression. 
 
+This function will also do pre-processing steps prior to checking the dataset:
+1.	Removing user-defined irrelevant columns from the analysis
+2.	Encoding any non-numeric columns (i.e. string or Boolean data types)
+3.	Standardizing any non-discrete columns (i.e. columns with more than 10 categories)
+4.	Binning large conditioning variables if the user hasn’t specified any to bin
+
+Only pairs with pre-defined minimum correlation (between the IV and CV, and between the CV and DV) will be checked by model building. If the DV is binary, only correlation between IV and CV is checked.
+
+## Usage: Jupyter 
+
+1.	Unzip simpsons_paradox.zip
+2.	Open Anaconda Prompt and run the following commands:
+* `cd simpsons_paradox`
+* `conda env create -f environment.yml`
+* `conda activate simpsons-paradox`
+* `jupyter lab` or `jupyter notebook`
+
+## Usage: Scripts 
+
+1.	Unzip simpsons_paradox.zip
+2.	Open Anaconda Prompt and run the following commands:
+* `cd simpsons_paradox`
+* `conda env create -f environment.yml`
+* `conda activate simpsons-paradox`
+3.	Examples for running from the command line with sample datasets:
+* `python main.py -input_file="data/SP_Data.csv" -dependent_variable="Survived" -ignore_columns "PatientId" -bin_columns "" -standardize -weighting`
+* `python main.py -input_file="data/coffee_data.csv" -dependent_variable="neuroticism" -ignore_columns "Unnamed: 0" -max_pvalue=1 -bin_columns "" -standardize`
