@@ -27,6 +27,3 @@ Only pairs with pre-defined minimum correlation (between the IV and CV, and betw
 * `cd simpsons_paradox`
 * `conda env create -f environment.yml`
 * `conda activate simpsons-paradox`
-
-## Documentation
-See the [Wiki](https://github.com/ehart-altair/SimpsonsParadox/wiki) for more details, including examples, and an explanation of how to use the function
