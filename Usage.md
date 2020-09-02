@@ -1,5 +1,4 @@
-# Welcome to the SimpsonsParadox wiki!
-# SimpsonsParadox: Automatic Simpson's Paradox Detector
+# Welcome to the SimpsonsParadox Wiki!
 
 This function will automatically detect Simpson’s pairs (i.e. pairs of independent and conditioning variables) in a dataset with a pre-defined DV using regression models. If the user hasn’t specified which model type to use, the function will use logistic regression if the DV is binary and one-versus-all logistic regression if the DV is discrete but not binary. Otherwise, the function will use linear regression.  
 
