@@ -1,17 +1,21 @@
 # Welcome to the SimpsonsParadox wiki!
+# SimpsonsParadox: Automatic Simpson's Paradox Detector
 
-## Function Description 
 This function will automatically detect Simpson’s pairs (i.e. pairs of independent and conditioning variables) in a dataset with a pre-defined DV using regression models. If the user hasn’t specified which model type to use, the function will use logistic regression if the DV is binary and one-versus-all logistic regression if the DV is discrete but not binary. Otherwise, the function will use linear regression.  
 
- 
 This function will also do pre-processing steps prior to checking the dataset: 
 
-- Removing user-defined irrelevant columns from the analysis 
-- Encoding any non-numeric columns (i.e. string or Boolean data types) 
-- Standardizing any non-discrete columns (i.e. columns with more than 10 categories) 
-- Binning large conditioning variables if the user hasn’t specified any to bin 
+1. Removing user-defined irrelevant columns from the analysis 
+2. Encoding any non-numeric columns (i.e. string or Boolean data types) 
+3. Standardizing any non-discrete columns (i.e. columns with more than 10 categories) 
+4. Binning large conditioning variables if the user hasn’t specified any to bin 
 
 Only pairs with pre-defined minimum correlation (between the IV and CV, and between the CV and DV) will be checked by model building. If the DV is binary, only correlation between IV and CV is checked. 
+
+Based on the set parameters, this function can output the following:
+1. The title of the pair of variables (i.e. the independent variable and the conditioning variable)
+2. Some summary statistics from the model generated for the aggregated and dis-aggregated data (the coefficients, p-values, odds confidence intervals, bin sizes, etc.)
+3. A simple plot of the trend lines for comparing trends in the aggregated versus dis-aggregated data, and among subgroups in the dis-aggregated data
 
 ## Usage: Jupyter 
 1.	Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repo.
