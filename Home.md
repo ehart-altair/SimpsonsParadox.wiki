@@ -1,6 +1,7 @@
 # Welcome to the SimpsonsParadox wiki!
-# SimpsonsParadox: Automatic Simpson's Paradox Detector
 
+
+## Description
 This function will automatically detect Simpson’s pairs (i.e. pairs of independent and conditioning variables) in a dataset with a pre-defined DV using regression models. If the user hasn’t specified which model type to use, the function will use logistic regression if the DV is binary and one-versus-all logistic regression if the DV is discrete but not binary. Otherwise, the function will use linear regression.  
 
 This function will also do pre-processing steps prior to checking the dataset: 
@@ -31,7 +32,9 @@ You can also call this function from the command line.
 2.	Open Anaconda Prompt, navigate to the directory of this project, and run the following commands:
 * `conda env create -f environment.yml`
 * `conda activate simpsons-paradox`
-3. Examples for running from the command line with sample datasets:
+3. Examples for running from the command line with sample datasets are below.
+
+## Examples
 
 | Examples                                                                                                                                                                                                                                                                                                                                                                                                        |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
