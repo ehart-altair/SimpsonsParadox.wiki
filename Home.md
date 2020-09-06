@@ -21,9 +21,9 @@ Based on the set parameters, this function can output the following:
 ## Usage: Jupyter 
 1. Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repository.
 2. Open Anaconda Prompt, navigate to this project's directory, and run the following commands:
-* `conda env create -f environment.yml`
-* `conda activate simpsons-paradox`
-* `jupyter lab` or `jupyter notebook`
+    * `conda env create -f environment.yml`
+    * `conda activate simpsons-paradox`
+    * `jupyter lab` or `jupyter notebook`
 
 ## Usage: Scripts 
 You can also call this function from the command line.
