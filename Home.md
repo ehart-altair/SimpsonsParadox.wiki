@@ -14,13 +14,13 @@ This function will also do pre-processing steps prior to checking the dataset:
 Only pairs with pre-defined minimum correlation (between the IV and CV, and between the CV and DV) will be checked by model building. If the DV is binary, only correlation between IV and CV is checked. 
 
 Based on the set parameters, this function can output the following:
-1. The title of the pair of variables (i.e. the independent variable and the conditioning variable)
-2. Some summary statistics from the model generated for the aggregated and dis-aggregated data (the coefficients, p-values, odds confidence intervals, bin sizes, etc.)
-3. A simple plot of the trend lines for comparing trends in the aggregated versus dis-aggregated data, and among subgroups in the dis-aggregated data
+1. The pair of variables with Simpson's Paradox (i.e. independent and conditioning independent variables)
+2. Some of the summary statistics from the model generated for the aggregated data and disaggregated data
+3. A simple plot of the regression lines for the aggregated and each subgroup of the disaggregated data
 
 ## Usage: Jupyter 
-1.	Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repo.
-2.	Open Anaconda Prompt, navigate to the directory of this project, and run the following commands:
+1. Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repository.
+2. Open Anaconda Prompt, navigate to this project's directory, and run the following commands:
 * `conda env create -f environment.yml`
 * `conda activate simpsons-paradox`
 * `jupyter lab` or `jupyter notebook`
@@ -28,10 +28,8 @@ Based on the set parameters, this function can output the following:
 ## Usage: Scripts 
 You can also call this function from the command line.
 
-1.	Download and unzip ``SimpsonsParadox-master.zip`` or use Git Bash to clone the repo.
-2.	Open Anaconda Prompt, navigate to the directory of this project, and run the following commands:
-* `conda env create -f environment.yml`
-* `conda activate simpsons-paradox`
+1. Download and unzip ``SimpsonsParadox-master.zip`` or clone the repo
+2. Open a command line and navigate to the directory of this project
 3. Examples for running from the command line with sample datasets are below.
 
 ## Examples
