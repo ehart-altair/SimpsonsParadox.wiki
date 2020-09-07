@@ -3,8 +3,6 @@
 ## Description
 This function automatically detects Simpson’s Pairs in a dataset using regression. Simpson's Pairs are pairs of independent variables where one of those variables reverses relationship with the dependent variable when conditioned on the second independent variable.
 
-This function will also do pre-processing steps prior to checking the dataset: 
-
 This function applies the following data pre-processing steps:
 1. Excluding user-defined variables from the analysis 
 2. Encoding any non-numeric variables in the data set 
