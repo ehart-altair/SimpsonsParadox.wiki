@@ -16,6 +16,6 @@ Some other things to be aware of:
 
 ## Tests
 A series of tests were created to check if the Simpson's Paradox detector is working as we expect, or if anything has changed as the code is being fixed/cleaned. This will only check if the number of Simpson's pairs found in the data are as we expect. This will not check if the plots are being generated correctly, the kind of Simpson's pairs being generated (i.e. weak vs. strong), etc. To run the tests:
-1. Open Anaconda Prompt
+1. Open a command-line interface
 2. Navigate to the directory of this project
 3. Run the following command: `python tests.py`
